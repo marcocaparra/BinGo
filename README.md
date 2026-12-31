@@ -1,8 +1,8 @@
 # BinGo — Sistema ciberfísico para descarte de resíduos eletroeletrônicos
 
-O BinGo incentiva estudantes a descartar eletrônicos em pontos de coleta nas escolas. O aluno usa um totem para identificar o item e acompanhar o descarte. A proposta conecta essa experiência a missões, rankings por turma e recompensas.
+Criamos o BinGo para incentivar estudantes a descartar eletrônicos em pontos de coleta nas escolas. O aluno usa um totem para identificar o item e acompanhar o descarte. A proposta conecta essa experiência a missões, rankings por turma e recompensas.
 
-**Aqui, descartar lixo é coisa de herói!** O [protótipo de 2025](https://github.com/marcocaparra/PrototipoBinGo) usava Arduino Uno e códigos digitados pelo aluno. Em 2026, a equipe passou a desenvolver o controle local para Orange Pi, com câmera, acionamento de servos e registro centralizado no Supabase. Esta documentação descreve a branch `develop`.
+**Aqui, descartar lixo é coisa de herói!** O [protótipo de 2025](https://github.com/marcocaparra/PrototipoBinGo) usava Arduino Uno e códigos digitados pelo aluno. Em 2026, passamos a desenvolver o controle local para Orange Pi, com câmera, acionamento de servos e registro centralizado no Supabase. Esta documentação descreve a branch `develop`.
 
 ## Como o descarte funciona
 
@@ -18,7 +18,7 @@ O BinGo incentiva estudantes a descartar eletrônicos em pontos de coleta nas es
 | Prévia visual | O [protótipo web](Software/apps/totem_ui/) permite percorrer as telas com câmera simulada. Os pontos exibidos nesse percurso são ilustrativos. |
 | Simulação isolada | O [ambiente Docker](Hardware/TotemEdge/deploy/SIMULATION.md) testa o ciclo mecânico com SQLite próprio e sem acesso ao serviço central. |
 | Homologação DEV | Com [autorização econômica explícita](Software/docs/totemedge-economic-dev.md), um ciclo simulado pode gravar depósitos e alterar saldos no Supabase de desenvolvimento. A opção vem desativada por padrão. |
-| Equipamento físico | O [guia de instalação no Orange Pi](Hardware/TotemEdge/deploy/README.md) descreve as verificações de hardware. A montagem foi relatada pela equipe. A documentação desta branch ainda não comprova o ciclo completo no equipamento até a emissão do recibo. |
+| Equipamento físico | O [guia de instalação no Orange Pi](Hardware/TotemEdge/deploy/README.md) descreve as verificações de hardware. Nossa equipe relatou a montagem. A documentação desta branch ainda não comprova o ciclo completo no equipamento até a emissão do recibo. |
 
 O [relatório anterior de pontuação](Software/docs/totemedge-scoring-integration-v1.md) registra uma fase em que a simulação não concedia créditos. A autorização posterior vale apenas para a homologação em DEV. Uma resposta positiva do serviço central, por si só, não confirma que a mecânica está pronta.
 
