@@ -174,7 +174,7 @@ Docker novamente, o diagnóstico encontrou sockets temporários obsoletos
 `dockerInference` e `userAnalyticsOtlpHttp.sock`; o reinício normal também travou.
 Com a engine parada, foram encerrados somente os processos Docker Desktop
 travados e preservada a pasta temporária como
-`C:/Users/Predeus/AppData/Local/Docker/run.stale-20261027-191908`.
+`run.stale-20261027-191908`.
 O Docker recriou `run` e voltou a responder. Nenhum volume, banco ou container
 preexistente foi apagado, nem houve mudança de configuração do Docker/WSL.
 

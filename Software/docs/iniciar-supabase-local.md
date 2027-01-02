@@ -1,5 +1,7 @@
 # Como iniciar o banco Supabase local
 
+No PowerShell, execute `$repoRoot = git rev-parse --show-toplevel` dentro do repositório antes dos comandos.
+
 Este guia e para quando voce voltar outro dia e quiser testar o BinGo usando o banco local do Supabase.
 
 O banco correto do projeto e o Postgres do Supabase local, exposto em:
@@ -19,15 +21,16 @@ host.docker.internal:54322
 Na raiz do projeto:
 
 ```powershell
-cd C:\Users\Predeus\Documents\BinGo\Software
+cd "$repoRoot\Software"
 supabase start
+if (-not $env:BINGO_JWT_SECRET) { $env:BINGO_JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(32))" }
 docker compose up -d backend-dev
 ```
 
 Depois, abra ou mantenha o Totem Simulator em:
 
 ```powershell
-cd C:\Users\Predeus\Documents\BinGo\Software\apps\totem_simulator
+cd "$repoRoot\Software\apps\totem_simulator"
 python -m http.server 8001
 ```
 
@@ -123,6 +126,7 @@ Atencao: `supabase db reset` apaga os dados locais e reaplica as migrations e a 
 Com o Supabase ja ligado:
 
 ```powershell
+if (-not $env:BINGO_JWT_SECRET) { $env:BINGO_JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(32))" }
 docker compose up -d backend-dev
 ```
 
@@ -237,8 +241,9 @@ supabase stop
 Quando quiser testar o projeto de novo:
 
 ```powershell
-cd C:\Users\Predeus\Documents\BinGo\Software
+cd "$repoRoot\Software"
 supabase start
+if (-not $env:BINGO_JWT_SECRET) { $env:BINGO_JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(32))" }
 docker compose up -d backend-dev
 cd apps\totem_simulator
 python -m http.server 8001
