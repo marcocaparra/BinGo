@@ -60,13 +60,15 @@ Use `.env.example` como referência. As credenciais reais não devem ser version
 
 Variáveis principais:
 
+Gere o valor de `DIARY_AUTH_SIGNING_SECRET` separadamente para cada ambiente com `python -c "import secrets; print(secrets.token_urlsafe(48))"` e substitua o marcador abaixo antes de iniciar o serviço. Mantenha a chave fora do Git.
+
 ```text
 DATABASE_URL=jdbc:postgresql://host:5432/database
 DATABASE_USERNAME=postgres
 DATABASE_PASSWORD=change_me
 DIARY_TEAM_PIN=261026
 DIARY_ADMIN_PIN=626262
-DIARY_AUTH_SIGNING_SECRET=troque_por_um_segredo_aleatorio_com_32_caracteres_ou_mais
+DIARY_AUTH_SIGNING_SECRET=<preencher-localmente>
 DIARY_TOKEN_TTL_HOURS=8
 ATTACHMENTS_ENABLED=false
 CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://[::1]:5173

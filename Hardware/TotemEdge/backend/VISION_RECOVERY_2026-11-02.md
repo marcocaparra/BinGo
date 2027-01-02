@@ -93,8 +93,8 @@ pode ser solicitada mesmo sem os pixels da tentativa anterior.
 Set-Location C:\Projetos\BinGo
 $env:BINGO_DEV_POLICY_FILE='C:/BinGoDevSecrets/dev-policy-economic-main.json'
 $env:BINGO_DEV_MACHINE_KEY_FILE='C:/BinGoDevSecrets/dev-machine-key'
-$env:BINGO_CAMERA_TOKEN_FILE='C:/Users/Predeus/AppData/Local/BinGo/camera/camera.token'
-$env:BINGO_VISION_CREDENTIALS_FILE='C:/Users/Predeus/AppData/Local/BinGo/vision-lab/providers.json'
+$env:BINGO_CAMERA_TOKEN_FILE="$env:USERPROFILE\.bingo\camera.token"
+$env:BINGO_VISION_CREDENTIALS_FILE="$env:USERPROFILE\.bingo\providers.json"
 docker compose -p bingo-totem-edge `
   -f Hardware/TotemEdge/deploy/compose.dev-integration.yaml `
   -f Hardware/TotemEdge/deploy/compose.vision-dev.yaml `

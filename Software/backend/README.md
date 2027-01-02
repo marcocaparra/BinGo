@@ -75,7 +75,7 @@ cd backend
 pip install -e .[dev]
 
 $env:BINGO_DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
-$env:BINGO_JWT_SECRET="dev-secret-change-me"
+$env:BINGO_JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(32))"
 
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 pytest
@@ -85,6 +85,7 @@ Com Docker Compose na raiz do projeto, o `backend-dev` tambem usa o banco local 
 
 ```bash
 supabase start
+export BINGO_JWT_SECRET="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 docker compose up -d backend-dev
 ```
 
@@ -92,9 +93,10 @@ O backend normaliza URLs `postgresql://` e `postgres://` para o driver `psycopg`
 
 ## Variáveis de ambiente
 
+Defina `BINGO_JWT_SECRET` com pelo menos 32 caracteres aleatórios por ambiente. Os comandos acima geram uma chave local temporária. Ao trocar a chave, faça login novamente. Em produção, injete um valor persistente pelo gerenciador de segredos e mantenha os seeds e contas de demonstração restritos ao ambiente local.
+
 ```env
 BINGO_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
-BINGO_JWT_SECRET=change-me
 BINGO_API_PREFIX=/v1
 BINGO_TOKEN_TTL_MINUTES=30
 ```

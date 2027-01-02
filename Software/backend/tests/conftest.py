@@ -1,3 +1,5 @@
+import os
+import secrets
 import uuid
 from decimal import Decimal
 
@@ -6,6 +8,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
+
+# Configure a chave antes de importar a aplicação nos testes.
+os.environ["BINGO_JWT_SECRET"] = secrets.token_urlsafe(32)
 
 from app.api.dependencies import get_session
 from app.main import app

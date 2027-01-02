@@ -1,7 +1,7 @@
 # Vision API Tester - Relatorio tecnico de transicao
 
 Data da auditoria: 2026-07-15
-Workspace auditado: `C:\Users\Predeus\Documents\Vision API Tester`
+Workspace auditado: `Software/tools/Vision API Tester`
 
 Este documento resume o estado real do projeto para que outro desenvolvedor possa assumir o trabalho sem depender do historico de conversas anteriores.
 

@@ -8,7 +8,7 @@ services:
       # Supabase local DB from supabase/config.toml: host port 54322 -> container port 5432.
       # Inside Docker, host.docker.internal points back to the host where Supabase exposes 54322.
       BINGO_DATABASE_URL: postgresql://postgres:postgres@host.docker.internal:54322/postgres
-      BINGO_JWT_SECRET: dev-secret
+      BINGO_JWT_SECRET: "${BINGO_JWT_SECRET:?Defina BINGO_JWT_SECRET antes de iniciar o backend}"
     volumes:
       - .:/app
     ports:

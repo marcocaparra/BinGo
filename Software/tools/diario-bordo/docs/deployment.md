@@ -57,13 +57,15 @@ Health check: GET /health
 
 Cadastre como secrets ou variáveis protegidas:
 
+Gere o valor de `DIARY_AUTH_SIGNING_SECRET` separadamente para cada ambiente com `python -c "import secrets; print(secrets.token_urlsafe(48))"` e substitua o marcador abaixo antes de iniciar o serviço. Mantenha a chave fora do Git.
+
 ```text
 DATABASE_URL=jdbc:postgresql://HOST/DB?sslmode=require
 DATABASE_USERNAME=USUARIO
 DATABASE_PASSWORD=SENHA
 DIARY_TEAM_PIN=PIN_NUMERICO_DE_6_DIGITOS
 DIARY_ADMIN_PIN=OUTRO_PIN_NUMERICO_DE_6_DIGITOS
-DIARY_AUTH_SIGNING_SECRET=SEGREDO_ALEATORIO_COM_32_OU_MAIS_CARACTERES
+DIARY_AUTH_SIGNING_SECRET=<preencher-localmente>
 DIARY_PUBLIC_BASE_URL=https://ENDERECO-DA-API.koyeb.app
 CORS_ALLOWED_ORIGINS=https://ENDERECO-DO-FRONTEND.pages.dev
 ATTACHMENTS_ENABLED=false

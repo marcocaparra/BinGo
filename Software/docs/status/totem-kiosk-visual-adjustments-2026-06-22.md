@@ -24,7 +24,7 @@ Aplicar o feedback visual do fluxo do totem:
 
 Origem documental:
 
-`C:\Users\gugad\OneDrive\Documentos\BinGo\Software\Frontend, UI e UX\UX e Design\Itens de Descarte`
+`Itens de Descarte`
 
 Arquivos principais:
 

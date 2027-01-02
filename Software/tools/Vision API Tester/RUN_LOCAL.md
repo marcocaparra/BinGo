@@ -1,5 +1,7 @@
 # Como rodar o Vision API Tester localmente
 
+No PowerShell, execute `$repoRoot = git rev-parse --show-toplevel` dentro do repositório antes dos comandos.
+
 Este guia ensina a subir o projeto completo em ambiente local:
 
 - PostgreSQL via Docker Compose
@@ -30,7 +32,7 @@ Frontend:   http://localhost:5173
 Abra um terminal na pasta do backend:
 
 ```powershell
-cd "C:\Users\Predeus\Documents\Vision API Tester\backend"
+cd "$repoRoot\Software\tools\Vision API Tester\backend"
 ```
 
 Suba o PostgreSQL:
@@ -66,7 +68,7 @@ TcpTestSucceeded : True
 Na pasta do backend:
 
 ```powershell
-cd "C:\Users\Predeus\Documents\Vision API Tester\backend"
+cd "$repoRoot\Software\tools\Vision API Tester\backend"
 ```
 
 Rode a aplicacao:
@@ -99,7 +101,7 @@ service: vision-api-tester-backend
 Abra outro terminal na pasta do frontend:
 
 ```powershell
-cd "C:\Users\Predeus\Documents\Vision API Tester\frontend"
+cd "$repoRoot\Software\tools\Vision API Tester\frontend"
 ```
 
 Instale as dependencias, se ainda nao tiver instalado:
@@ -217,7 +219,7 @@ Test-NetConnection -ComputerName localhost -Port 5433
 Se nao estiver respondendo, volte ao passo de subir o banco:
 
 ```powershell
-cd "C:\Users\Predeus\Documents\Vision API Tester\backend"
+cd "$repoRoot\Software\tools\Vision API Tester\backend"
 docker compose up -d
 ```
 
@@ -226,13 +228,13 @@ docker compose up -d
 Backend:
 
 ```powershell
-cd "C:\Users\Predeus\Documents\Vision API Tester\backend"
+cd "$repoRoot\Software\tools\Vision API Tester\backend"
 .\mvnw.cmd test
 ```
 
 Frontend:
 
 ```powershell
-cd "C:\Users\Predeus\Documents\Vision API Tester\frontend"
+cd "$repoRoot\Software\tools\Vision API Tester\frontend"
 npm run build
 ```
